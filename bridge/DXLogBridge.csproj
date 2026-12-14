@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    DXLog.net custom form ("CustomForms" plugin) that:
+      * publishes radio state over a local TCP JSON feed (127.0.0.1)
+      * accepts simple commands back (e.g. set frequency)
+      * optionally embeds an external window (ImGui / Electron app) inside a DXLog window
+
+    DXLog loads every *.dll in <DXLog folder>\CustomForms and creates any public class whose
+    *direct* base class is KForm and which has static CusWinName / CusFormID properties.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>DXLogBridge</AssemblyName>
+    <RootNamespace>DXLogBridge</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- Folder containing DXLog.net.exe. Default: the local admin-extract next to this repo.
+         Override: dotnet build -p:DXLogDir="C:\Program Files (x86)\DXLog.net" -->
+    <DXLogDir Condition="'$(DXLogDir)' == ''">$(MSBuildThisFileDirectory)..\dxlog-app\PFiles\DXLog.net</DXLogDir>
+    <!-- Copy the built DLL into DXLog's CustomForms folder after build (set false to disable). -->
+    <DeployToDXLog Condition="'$(DeployToDXLog)' == ''">true</DeployToDXLog>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="DXLog.net">
+      <HintPath>$(DXLogDir)\DXLog.net.exe</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(DXLogDir)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="DXLogBridge.ini" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="DeployToDXLogCustomForms" AfterTargets="Build" Condition="'$(DeployToDXLog)' == 'true' And Exists('$(DXLogDir)\DXLog.net.exe')">
+    <MakeDir Directories="$(DXLogDir)\CustomForms" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DXLogDir)\CustomForms" />
+    <!-- Don't overwrite a user-edited ini -->
+    <Copy SourceFiles="DXLogBridge.ini" DestinationFolder="$(DXLogDir)\CustomForms" Condition="!Exists('$(DXLogDir)\CustomForms\DXLogBridge.ini')" />
+    <Message Importance="high" Text="DXLogBridge deployed to $(DXLogDir)\CustomForms" />
+  </Target>
+</Project>

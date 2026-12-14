@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex; flex-direction: column; gap: 6px; padding: 6px;
+  background: #17171c; color: #ddd; font: 13px "Segoe UI", system-ui, sans-serif;
+  user-select: none; overflow: hidden;
+}
+#radios { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; min-height: 0; }
+.radio {
+  min-width: 0;
+  display: flex; flex-direction: column; gap: 4px; padding: 8px 10px;
+  background: #1c1c21; border: 1px solid #3a3a40; border-radius: 4px;
+}
+.radio.focused { background: #212f42; border-color: #5a9aff; }
+.radio header { display: flex; justify-content: space-between; color: #888; font-size: 11px; letter-spacing: .05em; }
+.radio.focused .label::after { content: "  (focus)"; }
+.tx.on { color: #ff4848; font-weight: 700; }
+.freq { font: 600 30px Consolas, "Cascadia Mono", monospace; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { color: #aaa; }
+.qsy { display: flex; gap: 4px; margin-top: auto; }
+.qsy input { flex: 1 1 0; width: 0; min-width: 0; background: #111; color: #eee; border: 1px solid #444; padding: 3px 6px; }
+.qsy button { background: #2d4f80; color: #fff; border: 0; padding: 3px 12px; cursor: pointer; }
+.qsy button:hover { background: #3a64a3; }
+footer { display: flex; gap: 14px; font-size: 12px; }
+#status.ok { color: #6be36b; }
+#status.wait { color: #e6a23a; }
+#op { color: #888; }
+#err { color: #ff6b6b; }

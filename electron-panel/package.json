@@ -1,0 +1,13 @@
+{
+  "name": "dxlog-electron-panel",
+  "version": "0.1.0",
+  "description": "Electron panel for DXLog.net, fed by the DXLogBridge custom form",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron . --port=52100"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}

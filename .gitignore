@@ -1,0 +1,10 @@
+# build outputs
+bridge/bin/
+bridge/obj/
+imgui-panel/build/
+electron-panel/node_modules/
+
+# local DXLog copy / installer extracts
+dxlog-app/
+DXLog.net-2.6.40/
+*.msi
