@@ -3,6 +3,12 @@
 Add your own windows ("pages") to DXLog.net, written in **C++/Dear ImGui** or **Electron/HTML**,
 the same way custom forms (e.g. an amplifier controller) appear inside DXLog.
 
+![Electron and ImGui panels running inside DXLog](docs/screenshots/both-panels.png)
+
+| ImGui panel | Electron panel |
+|---|---|
+| ![ImGui panel inside DXLog](docs/screenshots/imgui-panel.png) | ![Electron panel inside DXLog](docs/screenshots/electron-panel.png) |
+
 ```
 bridge/          C# DXLog custom form (DXLogBridge.dll). This is the plugin DXLog loads.
 imgui-panel/     C++ Dear ImGui app (Win32 + DX11), embedded inside a DXLog window
